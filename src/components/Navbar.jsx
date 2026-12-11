@@ -1,43 +1,33 @@
-import { Link } from "react-router-dom"
 import { useFavorites } from "../context/FavoritesContext"
+import { Link, NavLink } from "react-router-dom"
 
-const Favorites = () => {
-  const {favorites, removeFavorite} = useFavorites()
-    if(favorites.length === 0){
-      return <p className="text-center mt-5">No Favorites list yet</p>
-    }
+const Navbar = () => {
+  const { favorites } = useFavorites()
+
   return (
-     <div className="container mt-4">
-      <h2 className="mb-4">My Favorites</h2>
-
-      <div className="row g-3">
-        {favorites.map((movie) => (
-          <div className="col-3 col-md-3" key={movie.imdbID}>
-            <div className="card h-100">
-              {movie.Poster !== "N/A" && (
-                <img
-                  src={movie.Poster}
-                  className="card-img-top"
-                  alt={movie.Title}
-                  style={{ height: "300px", objectFit: "cover" }}
-                />
-              )}
-              <div className="card-body">
-                <h6>{movie.Title}</h6>
-                <p className="text-muted">{movie.Year}</p>
-                <Link to={`/movie/${movie.imdbID}`} className="btn btn-sm btn-outline-primary me-2">
-                  Details
-                </Link>
-                <button className="btn btn-sm btn-danger" onClick={() => removeFavorite(movie.imdbID)}>
-                  Remove
-                </button>
-              </div>
-            </div>
-          </div>
-        ))}
+    <nav className="navbar navbar-dark bg-dark shadow-sm py-3">
+      <div className="container">
+        <Link to="/" className="navbar-brand fw-bold mb-0">
+          Movie Explorer
+        </Link>
+        <ul className="navbar-nav flex-row gap-2 ms-auto">
+          <li className="nav-item">
+            <NavLink to="/" end className="nav-link px-3">
+              Home
+            </NavLink>
+          </li>
+          <li className="nav-item">
+            <NavLink to="/favorite" className="nav-link px-3">
+              Favorites{" "}
+              <span className="badge rounded-pill bg-primary text-dark ms-1">
+                {favorites.length}
+              </span>
+            </NavLink>
+          </li>
+        </ul>
       </div>
-    </div>
+    </nav>
   )
 }
 
-export default Favorites
+export default Navbar
