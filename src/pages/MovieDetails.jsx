@@ -30,7 +30,7 @@ const MovieDetails = () => {
 
   return (
     <div className="container mt-4">
-      <Link to="/">← Back</Link>
+      <Link className="btn-outline theme-primary" to="/">← Back</Link>
       <div className="row mt-3">
         <div className="col-md-4">
           {movie.Poster !== "N/A" && (
