@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react"
 import { Link } from "react-router-dom"
+import { useFavorites } from "../context/FavoritesContext"
 
 const starWords = ["avenger", "batman", "star wars", "harry potter", "Jumanji", "monster", "marvel", "spider", "godzilla"];
 
@@ -7,6 +8,7 @@ const Home = () => {
   const [movies, setMovies] = useState([])
   const [query, setquery] = useState("")
   const [error, setError] = useState(null)
+  const { favorites, addFavorite, removeFavorite } = useFavorites()
 
 
   const fetchMovie = async(term) => {
@@ -49,7 +51,9 @@ const Home = () => {
       {error && <p className="text-danger mt-3">{error}</p>}
       <div className="row g-3 mt-2">
  
-  {movies.map((movie) => (
+  {movies.map((movie) => {
+    const isFavorite = favorites.some((m) => m.imdbID === movie.imdbID)
+    return (
     <div className="col-md-3 col-2" key={movie.imdbID}>
       <div className="card h-100">
         {movie.Poster !== "N/A" && (
@@ -58,13 +62,19 @@ const Home = () => {
         <div className="card-body">
           <h6>{movie.Title}</h6>
           <p className="text-muted">{movie.Year}</p>
-          <Link to={`/movie/${movie.imdbID}`} className="btn btn-sm btn-outline-primary">
+          <Link to={`/movie/${movie.imdbID}`} className="btn-outline theme-primary ms-2">
             Details
           </Link>
+          {isFavorite ? (
+            <button className="btn-outline theme-danger ms-2" onClick={()=> removeFavorite(movie.imdbID)}>Remove</button>
+          ):(
+            <button className="btn-outline theme-success ms-2" onClick={()=> addFavorite(movie)}>♡ Add</button>
+          )}
         </div>
       </div>
     </div>
-  ))}
+    )
+})}
 </div>
     </main>
   )
