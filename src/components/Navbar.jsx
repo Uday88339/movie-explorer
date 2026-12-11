@@ -1,18 +1,20 @@
+import { useFavorites } from "../context/FavoritesContext"
+import { Link } from "react-router-dom"
+
+
 const Navbar = () => {
+const { favorites } = useFavorites()
   return (
     <nav className="navbar bg-1 fg-2">
       <div className="container-fluid">
-        <li><a href="/" className="navbar-brand">Movie Explorer</a></li>
+        <li><Link to="/" className="navbar-brand">Movie Explorer</Link></li>
         <li className="nav-item">
-          <a className="nav-link" href="/">Home</a>
+          <Link className="nav-link" to="/">Home</Link>
         </li>
         <li className="nav-item">
-          <a className="nav-link" href="/favorite">Favorites Movies</a>
+          <Link className="nav-link" to="/favorite">Favorites ({favorites.
+          length})</Link>
         </li>
-        {/* <form className="d-flex" role="search">
-          <input className="form-control me-2" type="search" placeholder="Search" aria-label="Search" />
-          <button className="btn-outline theme-success" type="submit">Search</button>
-        </form> */}
       </div>
     </nav>
   )
